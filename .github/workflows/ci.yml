@@ -1,0 +1,20 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [develop, main, master]
+  push:
+    branches: [develop, main, master]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  package-ci:
+    uses: E-TeamUnipi/etdv_ci/.github/workflows/ros2-package-ci.yml@v1
+    with:
+      submodule_path: src/pacsim
+      packages: pacsim
+    secrets: inherit
