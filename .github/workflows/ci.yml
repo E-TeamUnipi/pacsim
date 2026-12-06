@@ -15,6 +15,5 @@ jobs:
   package-ci:
     uses: E-TeamUnipi/etdv-ci/.github/workflows/ros2-package-ci.yml@v1
     with:
-      submodule_path: src/pacsim
       packages: pacsim
     secrets: inherit
