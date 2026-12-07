@@ -12,6 +12,16 @@ visualization_msgs::msg::MarkerArray LandmarksMarkerWrapper::markerFromLMs(Track
     int id = 0;
     rclcpp::Time stamp = rclcpp::Time(static_cast<uint64_t>(time * 1e9));
     // TODO: no copy for lists
+
+    // Added delete_all marker to correcly handle changing namespaces,
+    // that are now used to transmit color information.
+    // ==============================================================
+    visualization_msgs::msg::Marker delete_all_marker;
+    delete_all_marker.header.frame_id = frame;
+    delete_all_marker.header.stamp = stamp;
+    delete_all_marker.action = visualization_msgs::msg::Marker::DELETEALL;
+    out.markers.push_back(delete_all_marker);
+
     std::vector<Landmark> timekeepingLms;
     for (auto& pair : in.time_keeping_gates)
     {
@@ -31,7 +41,7 @@ visualization_msgs::msg::MarkerArray LandmarksMarkerWrapper::markerFromLMs(Track
             marker.frame_locked = false;
             id += 1;
             marker.type = visualization_msgs::msg::Marker::CYLINDER;
-            marker.action = visualization_msgs::msg::Marker::MODIFY;
+            marker.action = visualization_msgs::msg::Marker::ADD;
             marker.pose.position.x = lm.position.x();
             marker.pose.position.y = lm.position.y();
             marker.pose.orientation.x = 0.0;
@@ -48,21 +58,25 @@ visualization_msgs::msg::MarkerArray LandmarksMarkerWrapper::markerFromLMs(Track
             switch (lm.type)
             {
             case LandmarkType::BLUE:
+                marker.ns = "blue";
                 marker.color.r = 51.0 / 255.0;
                 marker.color.g = 102.0 / 255.0;
                 marker.color.b = 255.0 / 255.0;
                 break;
             case LandmarkType::YELLOW:
+                marker.ns = "yellow";
                 marker.color.r = 255.0 / 255.0;
                 marker.color.g = 255.0 / 255.0;
                 marker.color.b = 0.0 / 255.0;
                 break;
             case LandmarkType::ORANGE:
+                marker.ns = "small_orange";
                 marker.color.r = 255.0 / 255.0;
                 marker.color.g = 153.0 / 255.0;
                 marker.color.b = 0.0 / 255.0;
                 break;
             case LandmarkType::BIG_ORANGE:
+                marker.ns = "large_orange";
                 marker.color.r = 255.0 / 255.0;
                 marker.color.g = 153.0 / 255.0;
                 marker.color.b = 0.0 / 255.0;
@@ -84,6 +98,7 @@ visualization_msgs::msg::MarkerArray LandmarksMarkerWrapper::markerFromLMs(Track
                 marker.color.b = 102.0 / 255.0;
                 break;
             case LandmarkType::UNKNOWN:
+                marker.ns = "unknown_small";
                 marker.color.r = 0.0 / 255.0;
                 marker.color.g = 153.0 / 255.0;
                 marker.color.b = 51.0 / 255.0;
@@ -95,7 +110,7 @@ visualization_msgs::msg::MarkerArray LandmarksMarkerWrapper::markerFromLMs(Track
         }
     }
     // draw lines timekeeping
-    for (int i = 0; i < in.time_keeping_gates.size(); ++i)
+    for (size_t i = 0; i < in.time_keeping_gates.size(); ++i)
     {
         auto line = in.time_keeping_gates[i];
         visualization_msgs::msg::Marker marker;
@@ -441,15 +456,15 @@ pacsim::msg::Track createRosTrackMessage(const Track& data, std::string frameId,
     ret.header.stamp = rclcpp::Time(static_cast<uint64_t>(time * 1e9));
     ret.header.frame_id = frameId;
     ret.lanes_first_with_last_connected = data.lanesFirstWithLastConnected;
-    
+
     for(auto& lm : data.left_lane) {
         ret.left_lane.push_back(LandmarkToRosMessage(lm, frameId, time));
     }
-    
+
     for(auto& lm : data.right_lane) {
         ret.right_lane.push_back(LandmarkToRosMessage(lm, frameId, time));
     }
-    
+
     for(auto& lm : data.unknown) {
         ret.unknown.push_back(LandmarkToRosMessage(lm, frameId, time));
     }
