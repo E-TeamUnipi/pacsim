@@ -11,7 +11,7 @@ pacsim:
   uss_detect: true
   finish_validate: true
 
-  cog_frame_id_pipeline: "cog" # name of the cog frame in the autnomous pipeline
+  cog_frame_id_pipeline: "cog_static" # name of the cog frame in the autonomous pipeline
   broadcast_sensors_tf2: true
 
   pre_transform_track: true # transform track such that starting pose also seems to be the origin of the track

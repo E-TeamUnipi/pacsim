@@ -110,6 +110,7 @@ std::string discipline;
 std::vector<std::string> jointNames
     = { "FL_steer", "FL_rotate", "FR_steer", "FR_rotate", "RR_rotate", "RL_rotate", "steering" };
 double realtimeRatio = 1.0;
+bool enable_lidar = true;
 MainConfig mainConfig;
 std::vector<std::shared_ptr<PerceptionSensor>> perceptionSensors;
 std::vector<std::shared_ptr<ImuSensor>> imus;
@@ -206,7 +207,7 @@ int threadMainLoopFunc(std::shared_ptr<rclcpp::Node> node)
         finish = cl->performAllChecks(lms, simTime, t, rEulerAngles);
 
         pcl::PointCloud<pcl::PointXYZRGB> cloud;
-        if (lidarSensor->RunTick(simTime, trackAsLMList, t, rEulerAngles, cloud, logger))
+        if (enable_lidar && lidarSensor && lidarSensor->RunTick(simTime, trackAsLMList, t, rEulerAngles, cloud, logger))
         {
             sensor_msgs::msg::PointCloud2 cloudMsg;
             pcl::toROSMsg(cloud, cloudMsg);
@@ -495,6 +496,9 @@ void getRos2Params(rclcpp::Node::SharedPtr& node)
 
     node->declare_parameter("realtime_ratio", rclcpp::PARAMETER_DOUBLE);
     node->get_parameter("realtime_ratio", realtimeRatio);
+
+    node->declare_parameter("enable_lidar", true);
+    node->get_parameter("enable_lidar", enable_lidar);
 }
 
 void initPerceptionSensors()
