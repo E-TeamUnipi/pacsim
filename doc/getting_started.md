@@ -22,7 +22,7 @@ TBD
 
 The simulation's interfaces are provided so that motor controllers with an internal control loop for the wheel speeds (e.g. AMK or Electrophorus Engineering) can be fully modelled in the simulator. The default model does not contain this control loop. The values provided for `torques_max` are the actual torques applied to the wheels.
 
-The example launch file (example.launch.py) shows an example of how to start the simulator node and the robot_state_publisher for the 3D visualisation of the car.
+The launch file (`pacsim.launch.py`) starts the simulator node and `robot_state_publisher` for 3D visualization, with launch arguments for `track`, `discipline`, `realtime_ratio`, and `enable_lidar`.
 
 The sensors and vehicle model are configured using config files. Examples are provided in the config folder. Things such as the discipline or the path of the track file or config files are defined using ROS2 parameters.
 
