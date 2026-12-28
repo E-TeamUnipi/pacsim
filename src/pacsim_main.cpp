@@ -110,7 +110,7 @@ std::string discipline;
 std::vector<std::string> jointNames
     = { "FL_steer", "FL_rotate", "FR_steer", "FR_rotate", "RR_rotate", "RL_rotate", "steering" };
 double realtimeRatio = 1.0;
-bool enable_lidar = true;
+bool enable_lidar = false;
 MainConfig mainConfig;
 std::vector<std::shared_ptr<PerceptionSensor>> perceptionSensors;
 std::vector<std::shared_ptr<ImuSensor>> imus;
@@ -497,7 +497,7 @@ void getRos2Params(rclcpp::Node::SharedPtr& node)
     node->declare_parameter("realtime_ratio", rclcpp::PARAMETER_DOUBLE);
     node->get_parameter("realtime_ratio", realtimeRatio);
 
-    node->declare_parameter("enable_lidar", true);
+    node->declare_parameter("enable_lidar", false);
     node->get_parameter("enable_lidar", enable_lidar);
 }
 
