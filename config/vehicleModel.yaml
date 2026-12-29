@@ -1,26 +1,27 @@
 vehicle_model:
   simple_bicycle_model:
-  # some made up values
+    # ET18 Driverless (DV) baseline aligned with etdv_vehicle (et18_2026_dv)
     kinematics:
-      lr: 0.84
-      lf: 0.69
-      sf: 1.15
-      sr: 1.15
+      lf: 0.85624
+      lr: 0.67276
+      sf: 1.252
+      sr: 1.16
+      h: 0.21
     tire:
-      Blat: 10
-      Clat: -1.39
-      Dlat: 1.6
-      Elat: 1.0
+      Blat: 20.1
+      Clat: -1.429
+      Dlat: 1.303
+      Elat: 0.0735
     aero:
-      cla: 4.2
-      cda: 1.368
-      aeroArea: 1
-    m: 230.0
-    Izz: 150.0
-    wheelRadius: 0.254
-    gearRatio: 3
-    innerSteeringRatio: 0.255625
-    outerSteeringRatio: 0.20375
-    nominalVoltageTS: 600.0
-    powerGroundForce: 700.0
+      cla: 3.95
+      cda: 1.44
+      aeroArea: 1.0
+    m: 220.0
+    Izz: 114.0
+    wheelRadius: 0.2032
+    gearRatio: 4.0
+    innerSteeringRatio: 0.19417476
+    outerSteeringRatio: 0.19417476
+    nominalVoltageTS: 400.0
+    powerGroundForce: 0.0
     powertrainEfficiency: 0.95
