@@ -1,6 +1,7 @@
 import os
 
 from ament_index_python.packages import get_package_share_directory
+from launch import LaunchDescription
 from launch.actions import (
     DeclareLaunchArgument,
     EmitEvent,
@@ -13,8 +14,6 @@ from launch.events import Shutdown
 from launch.substitutions import Command, LaunchConfiguration
 from launch_ros.actions import Node
 from launch_ros.parameter_descriptions import ParameterValue
-
-from launch import LaunchDescription
 
 
 def _pkg_file(directory: str, name: str) -> str:
@@ -39,6 +38,9 @@ def _create_nodes(context):
     track_frame = LaunchConfiguration("track_frame").perform(context).strip()
     report_file_dir = LaunchConfiguration("report_file_dir").perform(context).strip()
     publish_frequency = float(LaunchConfiguration("publish_frequency").perform(context))
+    vehicle_model_config_path = LaunchConfiguration(
+        "vehicle_model_config_path"
+    ).perform(context).strip() or _pkg_file("config", "vehicleModel.yaml")
 
     xacro_path = _pkg_file("urdf", "separate_model.xacro")
     robot_description = ParameterValue(Command(["xacro ", xacro_path]), value_type=str)
@@ -60,7 +62,7 @@ def _create_nodes(context):
                 "main_config_path": _pkg_file("config", "mainConfig.yaml"),
                 "perception_config_path": _pkg_file("config", "perception.yaml"),
                 "sensors_config_path": _pkg_file("config", "sensors.yaml"),
-                "vehicle_model_config_path": _pkg_file("config", "vehicleModel.yaml"),
+                "vehicle_model_config_path": vehicle_model_config_path,
                 "lidar_config_path": _pkg_file("config", "lidar.yaml"),
                 "discipline": discipline,
             }
@@ -135,6 +137,11 @@ def generate_launch_description():
                 "publish_frequency",
                 default_value="50.0",
                 description="robot_state_publisher joint TF rate in Hz",
+            ),
+            DeclareLaunchArgument(
+                "vehicle_model_config_path",
+                default_value="",
+                description="Optional vehicle model YAML path (empty = pacsim/config/vehicleModel.yaml)",
             ),
             OpaqueFunction(function=_create_nodes),
         ]
